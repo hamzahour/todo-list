@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useTodoContext } from '../../contexts/TodoContext';
+import { useTodoContext } from '../contexts/TodoContext';
 
 function TodoItem({ todo }) {
   const { actions } = useTodoContext();
@@ -35,7 +35,7 @@ function TodoItem({ todo }) {
         type="checkbox"
         checked={todo.completed}
         onChange={() => actions.toggleTodo(todo.id)}
-        aria-label={`Marquer "${todo.text}" comme ${todo.completed ? 'non terminée' : 'terminée'}`}
+        aria-label={`Marquer ${todo.text}`}
       />
 
       {todo.isEditing ? (

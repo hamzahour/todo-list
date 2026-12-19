@@ -1,12 +1,12 @@
 import { TodoProvider } from './contexts/TodoContext';
-import TodoApp from './components/TodoApp';
+import TodoList from './components/TodoList';
 import './App.css';
 
 function App() {
   return (
     <div className="app-container">
       <TodoProvider>
-        <TodoApp />
+        <TodoList />
       </TodoProvider>
     </div>
   );

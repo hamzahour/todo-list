@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTodoContext } from '../../contexts/TodoContext';
+import { useTodoContext } from '../contexts/TodoContext';
 
 function TodoForm() {
   const [inputText, setInputText] = useState('');
@@ -7,11 +7,10 @@ function TodoForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const trimmedText = inputText.trim();
-    if (!trimmedText) {
-      return;
-    }
-    actions.addTodo(trimmedText);
+    const trimmed = inputText.trim();
+    if (!trimmed) return;
+
+    actions.addTodo(trimmed);
     setInputText('');
   };
 
@@ -37,7 +36,7 @@ function TodoForm() {
 
       <div className="form-status">
         {state.loading && (
-          <span className="status-loading">Chargement en cours...</span>
+          <span className="status-loading">Chargement des données...</span>
         )}
         {state.error && (
           <span className="status-error">{state.error}</span>
