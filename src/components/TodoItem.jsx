@@ -1,0 +1,82 @@
+import { useState, useEffect } from 'react';
+import { useTodoContext } from '../../contexts/TodoContext';
+
+function TodoItem({ todo }) {
+  const { actions } = useTodoContext();
+  const [editText, setEditText] = useState(todo.text);
+
+  useEffect(() => {
+    setEditText(todo.text);
+  }, [todo.text, todo.isEditing]);
+
+  const handleSave = () => {
+    const trimmed = editText.trim();
+    if (trimmed) {
+      actions.saveTodo(todo.id, trimmed);
+    } else {
+      actions.cancelEdit(todo.id);
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSave();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      setEditText(todo.text);
+      actions.cancelEdit(todo.id);
+    }
+  };
+
+  return (
+    <li className={`todo-item ${todo.completed ? 'completed' : ''}`}>
+      <input
+        type="checkbox"
+        checked={todo.completed}
+        onChange={() => actions.toggleTodo(todo.id)}
+        aria-label={`Marquer "${todo.text}" comme ${todo.completed ? 'non terminée' : 'terminée'}`}
+      />
+
+      {todo.isEditing ? (
+        <input
+          type="text"
+          className="todo-edit-input"
+          value={editText}
+          onChange={(e) => setEditText(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={handleSave}
+          autoFocus
+        />
+      ) : (
+        <span
+          className="todo-text"
+          onDoubleClick={() => actions.startEdit(todo.id)}
+        >
+          {todo.text}
+        </span>
+      )}
+
+      <div className="todo-actions">
+        {!todo.isEditing && (
+          <button
+            type="button"
+            className="btn-edit"
+            onClick={() => actions.startEdit(todo.id)}
+          >
+            Éditer
+          </button>
+        )}
+        <button
+          type="button"
+          className="btn-delete"
+          onClick={() => actions.deleteTodo(todo.id)}
+        >
+          Supprimer
+        </button>
+      </div>
+    </li>
+  );
+}
+
+export default TodoItem;
