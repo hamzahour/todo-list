@@ -1,84 +1,66 @@
+import { useTodoContext } from '../contexts/TodoContext';
+import TodoForm from './TodoForm';
 import TodoItem from './TodoItem';
 
-function TodoList({
-  todos,
-  totalCount,
-  remainingCount,
-  filter,
-  onFilterChange,
-  onToggle,
-  onDelete,
-  onToggleAll,
-  onDeleteAll,
-  onStartEdit,
-  onFinishEdit,
-  onCancelEdit,
-}) {
+function TodoList() {
+  const { state, actions, selectors } = useTodoContext();
+
+  const filteredTodos = selectors.getTodos();
+  const stats = selectors.getStats();
+
   return (
-    <section className="todo-list-section">
+    <main className="todo-app">
+      <h1>Gestionnaire de Tâches</h1>
+
       <div className="todo-controls">
         <div className="filter-buttons">
           <button
             type="button"
-            className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-            onClick={() => onFilterChange('all')}
+            className={`filter-btn ${state.filter === 'all' ? 'active' : ''}`}
+            onClick={() => actions.setFilter('all')}
           >
             Toutes
           </button>
           <button
             type="button"
-            className={`filter-btn ${filter === 'active' ? 'active' : ''}`}
-            onClick={() => onFilterChange('active')}
+            className={`filter-btn ${state.filter === 'active' ? 'active' : ''}`}
+            onClick={() => actions.setFilter('active')}
           >
             En cours
           </button>
           <button
             type="button"
-            className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
-            onClick={() => onFilterChange('completed')}
+            className={`filter-btn ${state.filter === 'completed' ? 'active' : ''}`}
+            onClick={() => actions.setFilter('completed')}
           >
             Terminées
           </button>
         </div>
 
         <span className="todo-counter">
-          {remainingCount} tâche{remainingCount > 1 ? 's' : ''} restante{remainingCount > 1 ? 's' : ''}
+          {stats.completed} / {stats.total} tâches terminées
+          {stats.active > 0 && ` • ${stats.active} restante${stats.active > 1 ? 's' : ''}`}
         </span>
       </div>
 
-      {totalCount > 0 && (
-        <div className="bulk-actions">
-          <button type="button" className="btn-bulk" onClick={onToggleAll}>
-            Tout cocher / décocher
-          </button>
-          <button type="button" className="btn-bulk btn-danger" onClick={onDeleteAll}>
-            Tout supprimer
-          </button>
-        </div>
-      )}
+      <TodoForm />
 
-      {todos.length === 0 ? (
-        <p className="empty-message">
-          {totalCount === 0
-            ? 'Aucune tâche pour le moment.'
-            : 'Aucune tâche ne correspond à ce filtre.'}
-        </p>
+      {state.todos.length === 0 ? (
+        <div className="empty-state">
+          <p>Aucune tâche pour le moment.</p>
+        </div>
+      ) : filteredTodos.length === 0 ? (
+        <div className="empty-state">
+          <p>Aucune tâche ne correspond à ce filtre.</p>
+        </div>
       ) : (
         <ul className="todo-list">
-          {todos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              todo={todo}
-              onToggle={onToggle}
-              onDelete={onDelete}
-              onStartEdit={onStartEdit}
-              onFinishEdit={onFinishEdit}
-              onCancelEdit={onCancelEdit}
-            />
+          {filteredTodos.map((todo) => (
+            <TodoItem key={todo.id} todo={todo} />
           ))}
         </ul>
       )}
-    </section>
+    </main>
   );
 }
 
