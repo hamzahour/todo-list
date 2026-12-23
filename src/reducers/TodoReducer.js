@@ -9,6 +9,8 @@ export const TODO_ACTIONS = {
   SET_FILTER: "SET_FILTER",
   SET_LOADING: "SET_LOADING",
   SET_ERROR: "SET_ERROR",
+  ARCHIVE: "ARCHIVE_TODO",
+  RESTORE: "RESTORE_TODO",
 };
 
 export const initialState = {
@@ -24,8 +26,18 @@ export const initialState = {
 
 export const todoReducer = (state, action) => {
   switch (action.type) {
-    case TODO_ACTIONS.SET_TODOS:
-      return { ...state, todos: action.payload };
+    case TODO_ACTIONS.SET_TODOS: {
+      const archivedIds = new Set(
+        (state.todos || []).filter((t) => t.archived).map((t) => String(t.id))
+      );
+      return {
+        ...state,
+        todos: (action.payload || []).map((t) => ({
+          ...t,
+          archived: archivedIds.has(String(t.id)) || Boolean(t.archived),
+        })),
+      };
+    }
 
     case TODO_ACTIONS.ADD:
       return { ...state, todos: [...state.todos, action.payload] };
@@ -44,7 +56,7 @@ export const todoReducer = (state, action) => {
     case TODO_ACTIONS.DELETE:
       return {
         ...state,
-        todos: state.todos.filter((todo) => todo.id !== action.payload),
+        todos: state.todos.filter((todo) => String(todo.id) !== String(action.payload)),
       };
 
     case TODO_ACTIONS.TOGGLE:
@@ -82,7 +94,20 @@ export const todoReducer = (state, action) => {
 
     case TODO_ACTIONS.SET_ERROR:
       return { ...state, error: action.payload };
+    
+    case TODO_ACTIONS.ARCHIVE:
+      return {...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload ? { ...todo, archived: true } : todo
+        ),
+      };
 
+    case TODO_ACTIONS.RESTORE:
+      return {...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload ? { ...todo, archived: false } : todo
+        ),
+      };
     default:
       return state;
   }

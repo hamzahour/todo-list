@@ -69,6 +69,14 @@ function TodoItem({ todo }) {
         )}
         <button
           type="button"
+          className="btn-archive"
+          onClick={() => actions.archiveTodo(todo.id)}
+          title="Archiver cette tâche"
+        >
+          Archiver
+        </button>
+        <button
+          type="button"
           className="btn-delete"
           onClick={() => actions.deleteTodo(todo.id)}
         >

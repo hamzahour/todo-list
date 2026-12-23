@@ -1,9 +1,10 @@
 import { TodoProvider } from './contexts/TodoContext';
 import TodoList from './components/TodoList';
-import './App.css';
+import ArchivedTaskList from './components/ArchivedTaskList';
 import PageNotFound from './components/ErrorPages/PageNotFound';
+import { Route , Routes , Navigate } from 'react-router';
 import { PATHS } from './paths';
-import { Route , Routes , Navigate} from 'react-router';
+import './App.css'; 
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Routes>
           <Route path={PATHS.TODOS.href} element={<TodoList />} />
               {/* Redirection de la racine vers /todos */}
+          <Route path={PATHS.ARCHIVES.href} element={<ArchivedTaskList />} />
           <Route path="/" element={<Navigate to={PATHS.TODOS.href} replace />} />
           <Route path="/*" element={<PageNotFound />} />
         </Routes>

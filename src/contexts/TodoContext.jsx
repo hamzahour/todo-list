@@ -26,7 +26,7 @@ export const TodoProvider = ({ children }) => {
     error: apiError,
     addTodo,
     updateTodo,
-    deleteTodo,
+    deleteTodo: apiDeleteTodo,
     refetch,
   } = useTodoApi();
 
@@ -83,10 +83,9 @@ export const TodoProvider = ({ children }) => {
         updateTodo(id, { text }),
       ),
 
-    deleteTodo: (id) =>
-      runApiCall({ type: TODO_ACTIONS.DELETE, payload: id }, () =>
-        deleteTodo(id),
-      ),
+    deleteTodo: (id) => {
+      dispatch({ type: TODO_ACTIONS.DELETE, payload: id });
+    },
 
     startEdit: (id) => dispatch({ type: TODO_ACTIONS.START_EDIT, payload: id }),
     cancelEdit: (id) =>
@@ -95,28 +94,38 @@ export const TodoProvider = ({ children }) => {
       dispatch({ type: TODO_ACTIONS.SET_TODOS, payload: todos }),
     setFilter: (filter) =>
       dispatch({ type: TODO_ACTIONS.SET_FILTER, payload: filter }),
+    archiveTodo: (id) => {
+      dispatch({ type: TODO_ACTIONS.ARCHIVE, payload: id });},
+    restoreTodo: (id) => {
+      dispatch({ type: TODO_ACTIONS.RESTORE, payload: id });},
 
     refetch: () => refetch(),
   };
 
   const selectors = {
     getTodos: () => {
+      const nonArchived = (state.todos || []).filter((t) => !t.archived);
       switch (state.filter) {
         case "active":
-          return state.todos.filter((todo) => !todo.completed);
+          return nonArchived.filter((todo) => !todo.completed);
         case "completed":
-          return state.todos.filter((todo) => todo.completed);
+          return nonArchived.filter((todo) => todo.completed);
         default:
-          return state.todos;
+          return nonArchived;
       }
     },
+
+    getArchivedTodos: () => {
+      return (state.todos || []).filter((t) => Boolean(t.archived));
+    },
+
     getStats: () => {
-      const total = state.todos.length;
-      const completed = state.todos.filter((todo) => todo.completed).length;
+      const nonArchived = (state.todos || []).filter((t) => !t.archived);
+      const total = nonArchived.length;
+      const completed = nonArchived.filter((todo) => todo.completed).length;
       return { total, active: total - completed, completed };
     },
   };
-
   const value = { state, actions, selectors };
 
   return <TodoContext.Provider value={value}>{children}</TodoContext.Provider>;
