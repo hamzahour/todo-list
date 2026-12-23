@@ -1,16 +1,93 @@
-# React + Vite
+# Gestionnaire de Tâches — Todo List (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![Déployé sur Vercel](https://img.shields.io/badge/Vercel-En%20Ligne-000000?style=for-the-badge&logo=vercel)](https://todo-list-ecru-one-sqkif20lez.vercel.app/#/todos)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![React Router](https://img.shields.io/badge/React_Router-HashRouter-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 
-Currently, two official plugins are available:
+Application web de gestion de tâches réalisée avec **React** et **Vite** dans le cadre du TP fil rouge Web Frontend (ENSICAEN).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Démo en ligne
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🔗 **Application déployée sur Vercel :** [https://todo-list-ecru-one-sqkif20lez.vercel.app/#/todos](https://todo-list-ecru-one-sqkif20lez.vercel.app/#/todos)
 
-## Expanding the ESLint configuration
+- **Liste des tâches :** `/#/todos`
+- **Tâches archivées (Bonus) :** `/#/archives`
+- **Gestion d'erreur 404 :** toute autre route inconnue (ex. `/#/404`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Fonctionnalités
+
+- **Gestion des tâches (CRUD) :**
+  - Ajout d'une tâche avec validation (bouton désactivé si le champ est vide).
+  - Marquage terminé / non terminé (*toggle*).
+  - Édition en ligne au double-clic ou via le bouton *Éditer* (`Entrée` ou perte de focus pour valider, `Échap` pour annuler).
+  - Suppression d'une tâche.
+- **Filtrage & Statistiques :**
+  - Filtres dynamiques (*Toutes / En cours / Terminées*).
+  - Compteur en temps réel des tâches terminées et restantes.
+- **Intégration API externe (`DummyJSON`) :**
+  - Hook personnalisé `useTodoApi` utilisant `fetch` et `async/await`.
+  - Gestion des états de chargement (`loading`) et d'erreur (`error`).
+  - Mises à jour optimistes avec mécanisme de rollback en cas d'échec réseau.
+  - Adaptation des données API et gestion des IDs locaux / erreurs `404` de l'API mock.
+- **Routage SPA (`HashRouter`) :**
+  - Centralisation des chemins dans `src/paths.js`.
+  - Redirection automatique de `/` vers `/todos` et page `404` (`PageNotFound`).
+- **Archivage des tâches (Bonus) :**
+  - Archivage depuis la liste principale et restauration depuis `/#/archives` (`ArchivedTaskList`).
+
+---
+
+## Architecture du projet
+
+```text
+src/
+├── components/
+│   ├── ErrorPages/
+│   │   └── PageNotFound.jsx      # Page d'erreur 404
+│   ├── ArchivedTaskList.jsx      # Vue des tâches archivées (Bonus)
+│   ├── TodoForm.jsx              # Formulaire d'ajout + statut API
+│   ├── TodoItem.jsx              # Tâche individuelle (édition, toggle, archive, suppression)
+│   └── TodoList.jsx              # Conteneur principal (filtres, stats, liste)
+├── contexts/
+│   └── TodoContext.jsx           # Contexte global, actions optimistes et sélecteurs
+├── hooks/
+│   └── useTodoApi.js             # Custom hook pour les appels à l'API DummyJSON
+├── reducers/
+│   └── TodoReducer.js            # Gestion centralisée et immuable de l'état
+├── App.css                       # Styles de l'application
+├── App.jsx                       # Définition des routes
+├── main.jsx                      # Point d'entrée (HashRouter)
+└── paths.js                      # Constantes des routes
+```
+
+---
+
+## Installation et lancement en local
+
+```bash
+# 1. Cloner le dépôt
+git clone https://github.com/hamzahour/todo-list.git
+cd todo-list
+
+# 2. Installer les dépendances
+yarn install
+
+# 3. Lancer le serveur de développement
+yarn dev
+
+# 4. Compiler pour la production
+yarn build
+```
+
+---
+
+## Équipe & Organisation
+
+Projet réalisé en binôme (méthode Agile avec suivi Kanban sur GitHub Projects) :
+- **Hamza** — Architecture composants, Routage (`HashRouter`), Page 404, Archivage (`ArchivedTaskList`), Déploiement continu (Vercel).
+- **Reda** — API Hook (`useTodoApi`), Contexte/Reducer, Internationalisation (`Lingui`) & Accessibilité clavier (`Navbar`).
