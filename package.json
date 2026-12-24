@@ -8,8 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "extract": "lingui extract",
-    "compile": "lingui compile"
+    "extract": "lingui extract --workers 1",
+    "compile": "lingui compile --workers 1"
   },
   "dependencies": {
     "@lingui/cli": "^5.9.5",

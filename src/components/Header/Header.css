@@ -1,0 +1,24 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.lang-selector {
+  margin-left: auto;
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.lang-selector:hover {
+  background-color: #bae6fd;
+}
+
+.lang-selector:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useTodoContext } from '../contexts/TodoContext';
+import { Trans, useLingui } from '@lingui/react/macro';
 
 function TodoForm() {
   const [inputText, setInputText] = useState('');
   const { state, actions } = useTodoContext();
+  const { t } = useLingui();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -22,21 +24,23 @@ function TodoForm() {
           className="todo-input"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          placeholder="Ajouter une nouvelle tâche..."
-          aria-label="Nouvelle tâche"
+          placeholder={t`Ajouter une nouvelle tâche...`}
+          aria-label={t`Nouvelle tâche`}
         />
         <button
           type="submit"
           className="btn-add"
           disabled={!inputText.trim()}
         >
-          Ajouter
+          <Trans>Ajouter</Trans>
         </button>
       </div>
 
       <div className="form-status">
         {state.loading && (
-          <span className="status-loading">Chargement des données...</span>
+          <span className="status-loading">
+            <Trans>Chargement des données...</Trans>
+            </span>
         )}
         {state.error && (
           <span className="status-error">{state.error}</span>

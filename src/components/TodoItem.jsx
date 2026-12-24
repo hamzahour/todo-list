@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useTodoContext } from '../contexts/TodoContext';
+import { Trans, useLingui } from '@lingui/react/macro';
 
 function TodoItem({ todo }) {
   const { actions } = useTodoContext();
+  const { t } = useLingui();
   const [editText, setEditText] = useState(todo.text);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ function TodoItem({ todo }) {
         type="checkbox"
         checked={todo.completed}
         onChange={() => actions.toggleTodo(todo.id)}
-        aria-label={`Marquer ${todo.text}`}
+        aria-label={t`Marquer ${todo.text}`}
       />
 
       {todo.isEditing ? (
@@ -64,7 +66,7 @@ function TodoItem({ todo }) {
             className="btn-edit"
             onClick={() => actions.startEdit(todo.id)}
           >
-            Éditer
+            <Trans>Éditer</Trans>
           </button>
         )}
         <button
@@ -72,7 +74,7 @@ function TodoItem({ todo }) {
           className="btn-delete"
           onClick={() => actions.deleteTodo(todo.id)}
         >
-          Supprimer
+          <Trans>Supprimer</Trans>
         </button>
       </div>
     </li>
