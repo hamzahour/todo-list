@@ -11,7 +11,9 @@ function TodoList() {
 
   return (
     <main className="todo-app">
-      <Trans>Gestionnaire de Tâches</Trans>
+      <h1>
+        <Trans>Gestionnaire de Tâches</Trans>
+      </h1>
 
       <div className="todo-controls">
         <div className="filter-buttons">
@@ -55,11 +57,15 @@ function TodoList() {
 
       {state.todos.length === 0 ? (
         <div className="empty-state">
-          <Trans>Aucune tâche pour le moment.</Trans>
+          <p>
+            <Trans>Aucune tâche pour le moment.</Trans>
+          </p>
         </div>
       ) : filteredTodos.length === 0 ? (
         <div className="empty-state">
-          <Trans>Aucune tâche ne correspond à ce filtre.</Trans>
+          <p>
+            <Trans>Aucune tâche ne correspond à ce filtre.</Trans>
+            </p>
         </div>
       ) : (
         <ul className="todo-list">
