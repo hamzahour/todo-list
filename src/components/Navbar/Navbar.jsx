@@ -150,6 +150,13 @@ export default function Navbar() {
     focusMenuItem(parentId);
   };
 
+  const focusSubmenuItem = (parentId, index) => {
+    const submenuItem = menubarRef.current?.querySelector(
+    `[data-submenu="${parentId}"] [data-submenu-index="${index}"]`,
+    );
+    submenuItem?.focus();
+   };
+
   const handleKeyDown = (event, itemId, hasChildren = false) => {
     const currentIndex = navItems.findIndex((item) => item.id === itemId);
 

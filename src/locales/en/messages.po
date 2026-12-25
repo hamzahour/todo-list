@@ -86,11 +86,11 @@ msgstr "Task Manager"
 msgid "Marquer {0}"
 msgstr "Mark {0}"
 
-#: src/components/Navbar/Navbar.jsx:245
+#: src/components/Navbar/Navbar.jsx:252
 msgid "Menu principal"
 msgstr "Main menu"
 
-#: src/components/Navbar/Navbar.jsx:240
+#: src/components/Navbar/Navbar.jsx:247
 msgid "Navigation principale"
 msgstr "Main navigation"
 
