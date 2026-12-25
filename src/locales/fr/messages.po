@@ -14,15 +14,23 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {0}: stats.active
-#: src/components/TodoList.jsx:48
+#: src/components/TodoList.jsx:50
 msgid "{0, plural, one {# restante} other {# restantes}}"
 msgstr "{0, plural, one {# restante} other {# restantes}}"
 
 #. placeholder {0}: stats.completed
 #. placeholder {1}: stats.total
-#: src/components/TodoList.jsx:42
+#: src/components/TodoList.jsx:44
 msgid "{0} / {1} tâches terminées"
 msgstr "{0} / {1} tâches terminées"
+
+#: src/components/ArchivedTaskList.jsx:18
+msgid "← Retour aux tâches actives"
+msgstr "← Retour aux tâches actives"
+
+#: src/components/Navbar/Navbar.jsx:122
+msgid "Accueil"
+msgstr "Accueil"
 
 #: src/components/TodoForm.jsx:35
 msgid "Ajouter"
@@ -32,11 +40,23 @@ msgstr "Ajouter"
 msgid "Ajouter une nouvelle tâche..."
 msgstr "Ajouter une nouvelle tâche..."
 
-#: src/components/TodoList.jsx:62
+#: src/components/TodoItem.jsx:78
+msgid "Archiver"
+msgstr "Archiver"
+
+#: src/components/TodoItem.jsx:76
+msgid "Archiver cette tâche"
+msgstr "Archiver cette tâche"
+
+#: src/components/ArchivedTaskList.jsx:24
+msgid "Aucune tâche archivée pour le moment."
+msgstr "Aucune tâche archivée pour le moment."
+
+#: src/components/TodoList.jsx:67
 msgid "Aucune tâche ne correspond à ce filtre."
 msgstr "Aucune tâche ne correspond à ce filtre."
 
-#: src/components/TodoList.jsx:58
+#: src/components/TodoList.jsx:61
 msgid "Aucune tâche pour le moment."
 msgstr "Aucune tâche pour le moment."
 
@@ -48,7 +68,7 @@ msgstr "Chargement des données..."
 msgid "Éditer"
 msgstr "Éditer"
 
-#: src/components/TodoList.jsx:30
+#: src/components/TodoList.jsx:32
 msgid "En cours"
 msgstr "En cours"
 
@@ -57,7 +77,7 @@ msgstr "En cours"
 msgid "Erreur HTTP : {0}"
 msgstr "Erreur HTTP : {0}"
 
-#: src/components/TodoList.jsx:14
+#: src/components/TodoList.jsx:15
 msgid "Gestionnaire de Tâches"
 msgstr "Gestionnaire de Tâches"
 
@@ -66,18 +86,61 @@ msgstr "Gestionnaire de Tâches"
 msgid "Marquer {0}"
 msgstr "Marquer {0}"
 
+#: src/components/Navbar/Navbar.jsx:245
+msgid "Menu principal"
+msgstr "Menu principal"
+
+#: src/components/Navbar/Navbar.jsx:240
+msgid "Navigation principale"
+msgstr "Navigation principale"
+
 #: src/components/TodoForm.jsx:28
 msgid "Nouvelle tâche"
 msgstr "Nouvelle tâche"
 
-#: src/components/TodoItem.jsx:77
+#: src/components/ErrorPages/PageNotFound.jsx:11
+msgid "Oups ! La page que vous recherchez n'existe pas ou a été déplacée."
+msgstr "Oups ! La page que vous recherchez n'existe pas ou a été déplacée."
+
+#: src/components/ErrorPages/PageNotFound.jsx:9
+msgid "Page non trouvée"
+msgstr "Page non trouvée"
+
+#: src/components/ArchivedTaskList.jsx:37
+msgid "Restaurer"
+msgstr "Restaurer"
+
+#: src/components/ErrorPages/PageNotFound.jsx:25
+msgid "Retour aux tâches"
+msgstr "Retour aux tâches"
+
+#: src/components/ArchivedTaskList.jsx:44
+#: src/components/TodoItem.jsx:85
 msgid "Supprimer"
 msgstr "Supprimer"
 
-#: src/components/TodoList.jsx:37
+#: src/components/Navbar/Navbar.jsx:127
+#: src/components/Navbar/Navbar.jsx:131
+msgid "Tâches"
+msgstr "Tâches"
+
+#: src/components/Navbar/Navbar.jsx:135
+msgid "Tâches archivées"
+msgstr "Tâches archivées"
+
+#: src/components/ArchivedTaskList.jsx:13
+msgid "Tâches Archivées"
+msgstr "Tâches Archivées"
+
+#: src/components/TodoList.jsx:39
 msgid "Terminées"
 msgstr "Terminées"
 
-#: src/components/TodoList.jsx:23
+#. placeholder {0}: archivedTodos.length
+#: src/components/ArchivedTaskList.jsx:16
+msgid "Total archivé : {0}"
+msgstr "Total archivé : {0}"
+
+#: src/components/TodoList.jsx:25
 msgid "Toutes"
 msgstr "Toutes"

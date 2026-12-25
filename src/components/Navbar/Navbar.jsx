@@ -150,9 +150,80 @@ export default function Navbar() {
     focusMenuItem(parentId);
   };
 
-  const handleKeyDown = () => {};
+  const handleKeyDown = (event, itemId, hasChildren = false) => {
+    const currentIndex = navItems.findIndex((item) => item.id === itemId);
 
-  const handleSubmenuKeyDown = () => {};
+    switch (event.key) {
+        case "ArrowRight": {
+            event.preventDefault();
+            const nextIndex =
+            currentIndex < navItems.length - 1 ? currentIndex + 1 : 0;
+            setActiveDropdown(null);
+            focusMenuItem(navItems[nextIndex].id);
+            break;
+        }
+
+        case "ArrowLeft": {
+            event.preventDefault();
+            const previousIndex =
+            currentIndex > 0 ? currentIndex - 1 : navItems.length - 1;
+            setActiveDropdown(null);
+            focusMenuItem(navItems[previousIndex].id);
+            break;
+        }
+
+        case "ArrowDown":
+        if (hasChildren) {
+            event.preventDefault();
+            setActiveDropdown(itemId);
+            setTimeout(() => focusSubmenuItem(itemId, 0), 0);
+        }
+        break;
+
+        case "Enter":
+        case " ":
+        if (hasChildren) {
+            event.preventDefault();
+            setActiveDropdown(activeDropdown === itemId ? null : itemId);
+        }
+        break;
+
+        case "Escape":
+        case "Tab":
+        setActiveDropdown(null);
+        break;
+        }
+    };
+
+  const handleSubmenuKeyDown = (event, parentId, children, currentIndex) => {
+    switch (event.key) {
+        case "ArrowDown": {
+            event.preventDefault();
+            const nextIndex =
+            currentIndex < children.length - 1 ? currentIndex + 1 : 0;
+            focusSubmenuItem(parentId, nextIndex);
+            break;
+        }
+
+        case "ArrowUp": {
+            event.preventDefault();
+            const previousIndex =
+            currentIndex > 0 ? currentIndex - 1 : children.length - 1;
+            focusSubmenuItem(parentId, previousIndex);
+            break;
+        }
+
+        case "ArrowLeft":
+        case "Escape":
+        event.preventDefault();
+        closeSubmenu(parentId);
+        break;
+
+        case "Tab":
+        setActiveDropdown(null);
+        break;
+    }
+};
 
   useEffect(() => {
     const handleClickOutside = (event) => {

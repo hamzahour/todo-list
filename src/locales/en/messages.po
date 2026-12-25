@@ -24,9 +24,13 @@ msgstr "{0, plural, one {# remaining} other {# remaining}}"
 msgid "{0} / {1} tâches terminées"
 msgstr "{0} / {1} tasks completed"
 
-#: src/components/ArchivedTaskList.jsx:22
+#: src/components/ArchivedTaskList.jsx:18
 msgid "← Retour aux tâches actives"
 msgstr "← Back to active tasks"
+
+#: src/components/Navbar/Navbar.jsx:122
+msgid "Accueil"
+msgstr "Home"
 
 #: src/components/TodoForm.jsx:35
 msgid "Ajouter"
@@ -44,7 +48,7 @@ msgstr "Archive"
 msgid "Archiver cette tâche"
 msgstr "Archive this task"
 
-#: src/components/ArchivedTaskList.jsx:29
+#: src/components/ArchivedTaskList.jsx:24
 msgid "Aucune tâche archivée pour le moment."
 msgstr "No archived tasks yet."
 
@@ -82,6 +86,14 @@ msgstr "Task Manager"
 msgid "Marquer {0}"
 msgstr "Mark {0}"
 
+#: src/components/Navbar/Navbar.jsx:245
+msgid "Menu principal"
+msgstr "Main menu"
+
+#: src/components/Navbar/Navbar.jsx:240
+msgid "Navigation principale"
+msgstr "Main navigation"
+
 #: src/components/TodoForm.jsx:28
 msgid "Nouvelle tâche"
 msgstr "New task"
@@ -94,7 +106,7 @@ msgstr "Oops! The page you are looking for does not exist or has been moved."
 msgid "Page non trouvée"
 msgstr "Page not found"
 
-#: src/components/ArchivedTaskList.jsx:43
+#: src/components/ArchivedTaskList.jsx:37
 msgid "Restaurer"
 msgstr "Restore"
 
@@ -102,12 +114,21 @@ msgstr "Restore"
 msgid "Retour aux tâches"
 msgstr "Back to tasks"
 
-#: src/components/ArchivedTaskList.jsx:50
+#: src/components/ArchivedTaskList.jsx:44
 #: src/components/TodoItem.jsx:85
 msgid "Supprimer"
 msgstr "Delete"
 
-#: src/components/ArchivedTaskList.jsx:14
+#: src/components/Navbar/Navbar.jsx:127
+#: src/components/Navbar/Navbar.jsx:131
+msgid "Tâches"
+msgstr "Tasks"
+
+#: src/components/Navbar/Navbar.jsx:135
+msgid "Tâches archivées"
+msgstr "Archived tasks"
+
+#: src/components/ArchivedTaskList.jsx:13
 msgid "Tâches Archivées"
 msgstr "Archived Tasks"
 
@@ -116,7 +137,7 @@ msgid "Terminées"
 msgstr "Completed"
 
 #. placeholder {0}: archivedTodos.length
-#: src/components/ArchivedTaskList.jsx:19
+#: src/components/ArchivedTaskList.jsx:16
 msgid "Total archivé : {0}"
 msgstr "Total archived: {0}"
 
