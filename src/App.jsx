@@ -18,6 +18,7 @@ function App() {
             <Route path={PATHS.ARCHIVES.href} element={<ArchivedTaskList />} />
             <Route path="/" element={<Navigate to={PATHS.TODOS.href} replace />} />
             <Route path="/*" element={<PageNotFound />} />
+            <Route path={PATHS.HOME.href} element={<Navigate to={PATHS.TODOS.href} replace />} />
           </Routes>
         </TodoProvider>
       </div>
