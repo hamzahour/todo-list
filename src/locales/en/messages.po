@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-24 23:16+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. placeholder {0}: stats.active
+#: src/components/TodoList.jsx:50
+msgid "{0, plural, one {# restante} other {# restantes}}"
+msgstr "{0, plural, one {# remaining} other {# remaining}}"
+
+#. placeholder {0}: stats.completed
+#. placeholder {1}: stats.total
+#: src/components/TodoList.jsx:44
+msgid "{0} / {1} tâches terminées"
+msgstr "{0} / {1} tasks completed"
+
+#: src/components/ArchivedTaskList.jsx:18
+msgid "← Retour aux tâches actives"
+msgstr "← Back to active tasks"
+
+#: src/components/Navbar/Navbar.jsx:122
+msgid "Accueil"
+msgstr "Home"
+
+#: src/components/TodoForm.jsx:35
+msgid "Ajouter"
+msgstr "Add"
+
+#: src/components/TodoForm.jsx:27
+msgid "Ajouter une nouvelle tâche..."
+msgstr "Add a new task..."
+
+#: src/components/TodoItem.jsx:78
+msgid "Archiver"
+msgstr "Archive"
+
+#: src/components/TodoItem.jsx:76
+msgid "Archiver cette tâche"
+msgstr "Archive this task"
+
+#: src/components/ArchivedTaskList.jsx:24
+msgid "Aucune tâche archivée pour le moment."
+msgstr "No archived tasks yet."
+
+#: src/components/TodoList.jsx:67
+msgid "Aucune tâche ne correspond à ce filtre."
+msgstr "No task matches this filter."
+
+#: src/components/TodoList.jsx:61
+msgid "Aucune tâche pour le moment."
+msgstr "No tasks yet."
+
+#: src/components/TodoForm.jsx:42
+msgid "Chargement des données..."
+msgstr "Loading data..."
+
+#: src/components/TodoItem.jsx:69
+msgid "Éditer"
+msgstr "Edit"
+
+#: src/components/TodoList.jsx:32
+msgid "En cours"
+msgstr "Active"
+
+#. placeholder {0}: response.status
+#: src/hooks/useTodoApi.js:19
+msgid "Erreur HTTP : {0}"
+msgstr "HTTP error: {0}"
+
+#: src/components/TodoList.jsx:15
+msgid "Gestionnaire de Tâches"
+msgstr "Task Manager"
+
+#. placeholder {0}: todo.text
+#: src/components/TodoItem.jsx:40
+msgid "Marquer {0}"
+msgstr "Mark {0}"
+
+#: src/components/Navbar/Navbar.jsx:252
+msgid "Menu principal"
+msgstr "Main menu"
+
+#: src/components/Navbar/Navbar.jsx:247
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+#: src/components/TodoForm.jsx:28
+msgid "Nouvelle tâche"
+msgstr "New task"
+
+#: src/components/ErrorPages/PageNotFound.jsx:11
+msgid "Oups ! La page que vous recherchez n'existe pas ou a été déplacée."
+msgstr "Oops! The page you are looking for does not exist or has been moved."
+
+#: src/components/ErrorPages/PageNotFound.jsx:9
+msgid "Page non trouvée"
+msgstr "Page not found"
+
+#: src/components/ArchivedTaskList.jsx:37
+msgid "Restaurer"
+msgstr "Restore"
+
+#: src/components/ErrorPages/PageNotFound.jsx:25
+msgid "Retour aux tâches"
+msgstr "Back to tasks"
+
+#: src/components/ArchivedTaskList.jsx:44
+#: src/components/TodoItem.jsx:85
+msgid "Supprimer"
+msgstr "Delete"
+
+#: src/components/Navbar/Navbar.jsx:127
+#: src/components/Navbar/Navbar.jsx:131
+msgid "Tâches"
+msgstr "Tasks"
+
+#: src/components/Navbar/Navbar.jsx:135
+msgid "Tâches archivées"
+msgstr "Archived tasks"
+
+#: src/components/ArchivedTaskList.jsx:13
+msgid "Tâches Archivées"
+msgstr "Archived Tasks"
+
+#: src/components/TodoList.jsx:39
+msgid "Terminées"
+msgstr "Completed"
+
+#. placeholder {0}: archivedTodos.length
+#: src/components/ArchivedTaskList.jsx:16
+msgid "Total archivé : {0}"
+msgstr "Total archived: {0}"
+
+#: src/components/TodoList.jsx:25
+msgid "Toutes"
+msgstr "All"

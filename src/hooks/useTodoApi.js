@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { t } from "@lingui/core/macro";
 
 const BASE_URL = "https://dummyjson.com";
 export const USER_ID = 1;
@@ -15,7 +16,7 @@ const adaptTodo = (todo) => ({
 const request = async (path, options) => {
   const response = await fetch(`${BASE_URL}${path}`, options);
   if (!response.ok) {
-    const error = new Error(`Erreur HTTP : ${response.status}`);
+    const error = new Error(t`Erreur HTTP : ${response.status}`);
     error.status = response.status;
     throw error;
   }
