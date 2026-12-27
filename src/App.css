@@ -227,3 +227,44 @@ button {
 .btn-cancel:hover {
   background-color: #d1d5db;
 }
+
+.btn-archive {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.btn-archive:hover {
+  background-color: #fde68a;
+}
+
+.form-status {
+  margin-top: 8px;
+  min-height: 20px;
+  font-size: 0.85rem;
+}
+
+.status-loading {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.status-error {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6b7280;
+  padding: 28px 16px;
+  background-color: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+}
+
+button:focus-visible,
+.todo-input:focus-visible,
+.todo-edit-input:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}

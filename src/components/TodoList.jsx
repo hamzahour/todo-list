@@ -55,7 +55,7 @@ function TodoList() {
 
       <TodoForm />
 
-      {state.todos.length === 0 ? (
+      {state.total === 0 ? (
         <div className="empty-state">
           <p>
             <Trans>Aucune tâche pour le moment.</Trans>
