@@ -26,7 +26,6 @@ export const TodoProvider = ({ children }) => {
     error: apiError,
     addTodo,
     updateTodo,
-    deleteTodo: apiDeleteTodo,
     refetch,
   } = useTodoApi();
 
